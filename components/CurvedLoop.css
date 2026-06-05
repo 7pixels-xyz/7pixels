@@ -1,0 +1,31 @@
+.curved-loop-jacket {
+  min-height: auto;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  background-color: #F5F0E8;
+  padding: 8px 0;
+  margin: 40px 0;
+  margin-top: 38px;
+  overflow: hidden;
+  opacity: 0.5;
+}
+
+.curved-loop-svg {
+  user-select: none;
+  width: 100%;
+  height: 60px;
+  overflow: visible;
+  display: block;
+  font-size: 1rem;
+  fill: #1A3D5C;
+  user-select: none;
+  -moz-user-select: none;
+  -webkit-user-select: none;
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 1;
+  font-family: 'Geist', sans-serif;
+}

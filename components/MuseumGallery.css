@@ -1,0 +1,524 @@
+.museum-gallery-section {
+  width: 100%;
+  background: linear-gradient(135deg, #F5F0E8 0%, #EFE9DD 50%, #E8E1D4 100%);
+  padding: 120px 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.museum-gallery-section::before {
+  content: '';
+  position: absolute;
+  top: -400px;
+  right: -200px;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(26, 61, 92, 0.08) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.museum-gallery-section::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(26, 61, 92, 0.1), transparent);
+}
+
+.museum-gallery-header {
+  max-width: 900px;
+  margin: 0 auto 80px;
+  text-align: center;
+}
+
+.museum-header-content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.museum-gallery-title {
+  font-size: 3.8rem;
+  line-height: 1.15;
+  font-weight: 700;
+  color: #1A3D5C;
+  margin: 0;
+  letter-spacing: -0.03em;
+  text-transform: lowercase;
+}
+
+.museum-gallery-title .heading-elegant-mixed {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  display: inline;
+}
+
+.museum-gallery-title .heading-elegant-italic {
+  font-family: 'Lora', serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  display: inline;
+}
+
+.museum-gallery-subtitle {
+  font-size: 1.15rem;
+  color: #8B9FB3;
+  max-width: 650px;
+  margin: 0 auto;
+  line-height: 1.8;
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.3px;
+}
+
+.museum-gallery-container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.museum-frames-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 48px;
+  padding: 0 24px;
+}
+
+@media (max-width: 768px) {
+  .museum-frames-grid {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 32px;
+    padding: 0 16px;
+  }
+
+  .museum-gallery-title {
+    font-size: 2.5rem;
+  }
+
+  .museum-gallery-subtitle {
+    font-size: 1rem;
+  }
+}
+
+/* Frame Card Styles */
+.frame-card-wrapper {
+  cursor: none;
+  height: 100%;
+  min-height: 400px;
+  perspective: 1200px;
+}
+
+.museum-frame {
+  width: 100%;
+  height: 100%;
+  background: #F5F0E8;
+  border: 20px solid #3D3D3D;
+  border-radius: 2px;
+  box-shadow: 
+    0 20px 50px rgba(26, 61, 92, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.1);
+  position: relative;
+  transform-style: preserve-3d;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.museum-frame:hover {
+  transform-style: preserve-3d;
+  box-shadow: 
+    0 35px 80px rgba(26, 61, 92, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.1);
+}
+
+.frame-border {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  border: 3px solid #C9B688;
+  background: linear-gradient(135deg, rgba(201, 182, 136, 0.15) 0%, rgba(201, 182, 136, 0.05) 100%);
+}
+
+.frame-content {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 28px;
+  position: relative;
+  padding: 40px;
+  text-align: center;
+  transition: all 0.4s ease;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0) 100%);
+}
+
+.frame-label {
+  display: inline-block;
+  transition: all 0.3s ease;
+}
+
+.frame-label-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #1A3D5C;
+  letter-spacing: -0.03em;
+  text-transform: capitalize;
+}
+
+.magnifying-glass {
+  color: #1A3D5C;
+  opacity: 0;
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transform: scale(0.8);
+}
+
+.magnifying-glass svg {
+  display: block;
+  stroke-width: 2.5;
+}
+
+/* Cursor Magnifying Glass */
+.cursor-magnifier {
+  position: fixed;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  z-index: 9999;
+  filter: drop-shadow(0 4px 12px rgba(26, 61, 92, 0.25));
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(245, 240, 232, 0.95);
+  border: 2px solid #1A3D5C;
+  border-radius: 50%;
+  box-shadow: inset 0 1px 3px rgba(255, 255, 255, 0.5);
+}
+
+/* Fullscreen Modal */
+.frame-fullscreen-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(26, 61, 92, 0.85);
+  backdrop-filter: blur(8px);
+  z-index: 9998;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.frame-fullscreen-container {
+  background: #F5F0E8;
+  border: 28px solid #3D3D3D;
+  border-radius: 2px;
+  max-width: 900px;
+  width: 100%;
+  aspect-ratio: 4/3;
+  position: relative;
+  box-shadow: 
+    0 60px 120px rgba(26, 61, 92, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  overflow: hidden;
+}
+
+.frame-fullscreen-container::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 4px solid #C9B688;
+  border-radius: 1px;
+  pointer-events: none;
+}
+
+.close-button {
+  position: absolute;
+  top: 28px;
+  right: 28px;
+  width: 48px;
+  height: 48px;
+  background: #1A3D5C;
+  border: none;
+  border-radius: 50%;
+  color: #F5F0E8;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 16px rgba(26, 61, 92, 0.2);
+}
+
+.close-button:hover {
+  background: #2A5080;
+  transform: scale(1.12);
+  box-shadow: 0 12px 24px rgba(26, 61, 92, 0.3);
+}
+
+.frame-fullscreen-content {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  padding: 60px 48px;
+  text-align: center;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0) 100%);
+}
+
+.frame-fullscreen-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 3.2rem;
+  font-weight: 700;
+  color: #1A3D5C;
+  margin: 0;
+  letter-spacing: -0.03em;
+  text-transform: capitalize;
+}
+
+.frame-fullscreen-description {
+  font-family: 'Inter', sans-serif;
+  font-size: 1.2rem;
+  color: #8B9FB3;
+  margin: 0;
+  line-height: 1.8;
+  max-width: 450px;
+  letter-spacing: 0.3px;
+}
+
+/* Dental Website Carousel Styles */
+.frame-fullscreen-dental-content {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 40px;
+  position: relative;
+}
+
+.dental-carousel-wrapper {
+  flex: 1;
+  position: relative;
+  background: #F5F0E8;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: inset 0 2px 8px rgba(26, 61, 92, 0.05);
+}
+
+.dental-website-preview {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+
+.website-iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  border-radius: 2px;
+}
+
+.carousel-nav-button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
+  background: rgba(245, 240, 232, 0.95);
+  border: 2px solid #C9B688;
+  border-radius: 50%;
+  color: #1A3D5C;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 8px 16px rgba(26, 61, 92, 0.12);
+  backdrop-filter: blur(10px);
+}
+
+.carousel-nav-button:hover:not(:disabled) {
+  background: rgba(245, 240, 232, 1);
+  box-shadow: 0 12px 24px rgba(26, 61, 92, 0.2);
+  border-color: #1A3D5C;
+}
+
+.carousel-nav-button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.carousel-prev {
+  left: 16px;
+}
+
+.carousel-next {
+  right: 16px;
+}
+
+.dental-website-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 24px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0.1) 100%);
+  border-radius: 4px;
+  border: 1px solid rgba(201, 182, 136, 0.2);
+}
+
+.website-info-content {
+  flex: 1;
+}
+
+.website-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #1A3D5C;
+  margin: 0 0 8px 0;
+  letter-spacing: -0.02em;
+}
+
+.website-description {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+  color: #8B9FB3;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.website-visit-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  background: #1A3D5C;
+  color: #F5F0E8;
+  text-decoration: none;
+  border-radius: 4px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  white-space: nowrap;
+  border: none;
+  cursor: pointer;
+}
+
+.website-visit-link:hover {
+  background: #2A5080;
+  box-shadow: 0 8px 16px rgba(26, 61, 92, 0.25);
+}
+
+.carousel-indicators {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding-top: 8px;
+}
+
+.indicator-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(201, 182, 136, 0.4);
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  padding: 0;
+}
+
+.indicator-dot.active {
+  background: #1A3D5C;
+  border-color: #C9B688;
+  width: 12px;
+  height: 12px;
+}
+
+.indicator-dot:hover {
+  background: #8B9FB3;
+}
+
+@media (max-width: 768px) {
+  .museum-frame {
+    border: 12px solid #2A2A2A;
+  }
+
+  .frame-fullscreen-container {
+    border-width: 16px;
+    aspect-ratio: auto;
+    max-height: 70vh;
+  }
+
+  .frame-fullscreen-title {
+    font-size: 2rem;
+  }
+
+  .frame-fullscreen-content {
+    padding: 32px 24px;
+  }
+
+  .close-button {
+    width: 40px;
+    height: 40px;
+    top: 16px;
+    right: 16px;
+  }
+
+  .frame-fullscreen-dental-content {
+    padding: 24px 16px;
+    gap: 16px;
+  }
+
+  .carousel-nav-button {
+    width: 40px;
+    height: 40px;
+  }
+
+  .carousel-prev {
+    left: 8px;
+  }
+
+  .carousel-next {
+    right: 8px;
+  }
+
+  .dental-website-info {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 16px;
+  }
+
+  .website-visit-link {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .website-title {
+    font-size: 1.1rem;
+  }
+
+  .website-description {
+    font-size: 0.85rem;
+  }
+}
